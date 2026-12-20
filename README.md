@@ -31,6 +31,12 @@ A full-stack **Smart Inventory & Order Management System** built with MongoDB, E
 - **Backend:** Node.js, Express.js, MongoDB, Mongoose, JWT, bcrypt.js, Nodemailer, Multer, Cloudinary
 - **Deployment:** Vercel (Serverless API + React SPA)
 
+## Vercel Deployment
+
+This repository deploys the frontend and API together from one Vercel project. Set the project's **Root Directory** to the repository root (leave it blank), keep **Include files outside the root directory** enabled, and connect the `main` branch. The root `vercel.json` installs both app dependencies, builds the Vite frontend, publishes `frontend/dist`, and routes `/api/*` to the Express function in `api/[...path].js`.
+
+Add the backend values from `backend/.env` to the Vercel **Production** environment. Set `NODE_ENV=production` and `CLIENT_URL=https://smart-inventory-zeta.vercel.app`; do not add `PORT`. Set `VITE_API_URL=/api` for Production and Preview, or leave it unset to use the production same-origin default. Never commit either `.env` file.
+
 ## Local Installation & Execution
 
 ### 1. Clone the Repository

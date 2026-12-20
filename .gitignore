@@ -7,6 +7,7 @@ frontend/node_modules/
 .env
 backend/.env
 frontend/.env
+credentials.txt
 
 # Build outputs
 frontend/dist/
