@@ -11,13 +11,23 @@ export default function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (form.password.length < 6) {
+    const formData = new FormData(e.currentTarget);
+    const submittedForm = {
+      name: String(formData.get("name") || "").trim(),
+      email: String(formData.get("email") || "").trim().toLowerCase(),
+      password: String(formData.get("password") || ""),
+      phone: String(formData.get("phone") || "").trim(),
+      address: String(formData.get("address") || "").trim(),
+    };
+
+    if (submittedForm.password.length < 6) {
       toast.error("Password must be at least 6 characters.");
       return;
     }
+    setForm(submittedForm);
     setLoading(true);
     try {
-      const { data } = await api.post("/auth/register", form);
+      const { data } = await api.post("/auth/register", submittedForm);
       toast.success(data.message);
       setDone(true);
     } catch (err) {
@@ -55,7 +65,9 @@ export default function Register() {
                 <User className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
                   type="text"
+                  name="name"
                   required
+                  autoComplete="name"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Ali Ahmed"
@@ -70,7 +82,9 @@ export default function Register() {
                 <Mail className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
                   type="email"
+                  name="email"
                   required
+                  autoComplete="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
                   placeholder="ali@example.com"
@@ -85,8 +99,10 @@ export default function Register() {
                 <Lock className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
                   type="password"
+                  name="password"
                   required
                   minLength={6}
+                  autoComplete="new-password"
                   value={form.password}
                   onChange={(e) => setForm({ ...form, password: e.target.value })}
                   placeholder="At least 6 characters"
@@ -101,6 +117,8 @@ export default function Register() {
                 <Phone className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
                   type="text"
+                  name="phone"
+                  autoComplete="tel"
                   value={form.phone}
                   onChange={(e) => setForm({ ...form, phone: e.target.value })}
                   placeholder="+92 300 1234567"
@@ -115,6 +133,8 @@ export default function Register() {
                 <MapPin className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
                 <input
                   type="text"
+                  name="address"
+                  autoComplete="street-address"
                   value={form.address}
                   onChange={(e) => setForm({ ...form, address: e.target.value })}
                   placeholder="Street, City"

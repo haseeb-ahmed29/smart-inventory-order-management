@@ -16,10 +16,18 @@ export default function Login() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const formData = new FormData(e.currentTarget);
+    const submittedEmail = String(formData.get("email") || "").trim().toLowerCase();
+    const submittedPassword = String(formData.get("password") || "");
+    setEmail(submittedEmail);
+    setPassword(submittedPassword);
     setLoading(true);
     setNeedsVerify(false);
     try {
-      const { data } = await api.post("/auth/login", { email, password });
+      const { data } = await api.post("/auth/login", {
+        email: submittedEmail,
+        password: submittedPassword,
+      });
       login(data.token, data.user);
       toast.success(`Welcome back, ${data.user.name}!`);
       navigate(data.user.role === "admin" ? "/admin/dashboard" : "/user/dashboard");
@@ -63,7 +71,9 @@ export default function Login() {
               <Mail className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
                 type="email"
+                name="email"
                 required
+                autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@example.com"
@@ -83,7 +93,9 @@ export default function Login() {
               <Lock className="absolute left-3 top-2.5 h-4 w-4 text-slate-400" />
               <input
                 type="password"
+                name="password"
                 required
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
