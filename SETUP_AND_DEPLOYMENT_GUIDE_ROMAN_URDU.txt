@@ -1,0 +1,208 @@
+====================================================================
+SMART INVENTORY & ORDER MANAGEMENT SYSTEM (MERN STACK)
+COMPLETE SETUP, GITHUB PUSH, SMTP & VERCEL DEPLOYMENT GUIDE (ROMAN URDU)
+====================================================================
+
+Is guide ko step-by-step follow karein, aapka project bina kisi error ke
+localhost par chal jayega, GitHub par push ho jayega, aur Vercel par
+live deploy ho jayega.
+
+--------------------------------------------------------------------
+STEP 1: PROJECT EXTRACT AUR OPEN KARNA
+--------------------------------------------------------------------
+1. Download ki hui "smart-inventory-order-management.zip" file ko extract karein.
+2. Folder ko VS Code mein open karein.
+3. Is folder ke andar 2 main folders hain:
+   - backend   (Node.js + Express + MongoDB + Nodemailer + Cloudinary)
+   - frontend  (React + Vite + Tailwind CSS + Collapsible Dashboard)
+4. Make sure aapke laptop mein Node.js (v18 ya usse upar) aur Git installed ho.
+   Check karne ke liye terminal mein likhein:
+   node -v
+   git --version
+
+--------------------------------------------------------------------
+STEP 2: MONGODB ATLAS FREE DATABASE BANANA (MONGO_URI)
+--------------------------------------------------------------------
+1. https://www.mongodb.com/atlas par jayein aur free account banayein/login karein.
+2. "Create" par click karke FREE (M0) Cluster create karein.
+3. Database Access mein ja kar ek user banayein (e.g. username: admin, password: StrongPassword123).
+4. ZAROORI STEP: Left menu mein "Network Access" par jayein -> "Add IP Address" ->
+   "Allow Access From Anywhere" (0.0.0.0/0) select karke Confirm karein.
+   (Agar yeh nahi karenge toh Vercel par database connect nahi hoga!)
+5. Database -> "Connect" -> "Drivers" -> Connection String copy karein:
+   Example:
+   mongodb+srv://admin:StrongPassword123@cluster0.xxxxx.mongodb.net/smart_inventory?retryWrites=true&w=majority
+   (Note: <password> ki jagah apna asal password likhein aur "/" ke baad smart_inventory add karein).
+
+--------------------------------------------------------------------
+STEP 3: GMAIL SMTP EMAIL SYSTEM SETUP (NODEMAILER)
+--------------------------------------------------------------------
+Project mein 6 automatic emails hain (Signup Verification, Verification Confirm,
+Forgot Password, Password Change, Order Confirmation, Order Status Update).
+Inhein chalane ke liye Gmail ka App Password chahiye (normal Gmail password kaam nahi karta):
+
+1. Apne Google Account par jayein: https://myaccount.google.com/security
+2. "2-Step Verification" ON karein (agar pehle se ON nahi hai).
+3. Search bar mein likhein: "App passwords" aur open karein.
+4. App name likhein: "Smart Inventory" aur "Create" par click karein.
+5. Google aapko 16-character ka password dega (e.g. abcd efgh ijkl mnop).
+6. Spaces hata kar isko backend/.env mein SMTP_PASS ke samne paste kar dein:
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=587
+   SMTP_USER=aapka_email@gmail.com
+   SMTP_PASS=abcdefghijklmnop
+
+--------------------------------------------------------------------
+STEP 4: CLOUDINARY SETUP (PRODUCT IMAGES UPLOAD KE LIYE)
+--------------------------------------------------------------------
+1. https://cloudinary.com par free account banayein aur login karein.
+2. Dashboard par aapko yeh 3 values milengi:
+   - Cloud Name
+   - API Key
+   - API Secret
+3. In teeno ko backend/.env mein paste kar dein.
+   (Note: Agar filhal Cloudinary skip bhi karein toh app phir bhi chalegi,
+   lekin live production ke liye Cloudinary keys dalna best hai.)
+
+--------------------------------------------------------------------
+STEP 5: .ENV FILES FILL KARNA
+--------------------------------------------------------------------
+A) backend/.env kholein aur apni values dalein:
+   PORT=5000
+   NODE_ENV=development
+   MONGO_URI=aapki_mongodb_atlas_string
+   JWT_SECRET=koi_bhi_lambi_secret_string_2026
+   JWT_EXPIRE=7d
+   CLIENT_URL=http://localhost:5173
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=587
+   SMTP_USER=aapka_email@gmail.com
+   SMTP_PASS=aapka_16_digit_app_password
+   SMTP_FROM_NAME=Smart Inventory & Order System
+   CLOUDINARY_CLOUD_NAME=aapka_cloud_name
+   CLOUDINARY_API_KEY=aapki_api_key
+   CLOUDINARY_API_SECRET=aapka_api_secret
+
+B) frontend/.env kholein (local chalane ke liye yeh pehle se set hai):
+   VITE_API_URL=http://localhost:5000/api
+
+--------------------------------------------------------------------
+STEP 6: LOCALHOST PAR RUN AUR TEST KARNA
+--------------------------------------------------------------------
+1. Terminal 1 (Backend chalane ke liye):
+   cd backend
+   npm install
+   npm run seed
+   npm run dev
+
+   "npm run seed" chalane se database mein yeh data automatically ban jayega:
+   - Admin Account : admin@smartinventory.com / Admin@123
+   - User Account  : user@smartinventory.com  / User@123
+   - 4 Categories aur 6 Sample Products
+
+2. Terminal 2 (Frontend chalane ke liye):
+   cd frontend
+   npm install
+   npm run dev
+
+3. Browser mein kholein: http://localhost:5173
+   - Pehle Admin login test karein (admin@smartinventory.com / Admin@123)
+   - Sidebar collapse button test karein
+   - Product add/edit/delete test karein
+   - Phir ek naya User register karein aur apna email inbox check karein (verification link aayega!)
+   - User login karke cart mein product dal kar order place karein aur confirmation email check karein.
+
+--------------------------------------------------------------------
+STEP 7: GITHUB PAR CODE PUSH KARNE KI COMMANDS
+--------------------------------------------------------------------
+1. https://github.com par jayein aur "New Repository" banayein
+   (e.g. naam rakhein: smart-inventory-order-management, Public rakhein,
+   README add mat karein kyunki project mein pehle se README.md mojood hai).
+2. VS Code ka terminal project ke ROOT folder (smart-inventory-order-management) mein kholein.
+   NOTE: .gitignore pehle se bana hua hai, isliye aapki .env secrets GitHub par push NAHI hongi.
+3. Yeh commands ek ek karke run karein:
+
+   git init
+   git add .
+   git commit -m "Initial commit: Complete Smart Inventory & Order Management MERN App"
+   git branch -M main
+   git remote add origin https://github.com/AAPKA_USERNAME/AAPKI_REPO_NAME.git
+   git push -u origin main
+
+4. Tip: Assignment guidelines mein likha hai ke regularly commits karein,
+   toh agar aap koi bhi choti change karein (jaise README mein live URL add karna),
+   toh dobara commit & push zaroor karein:
+   git add .
+   git commit -m "Update README with live Vercel deployment URL"
+   git push
+
+--------------------------------------------------------------------
+STEP 8: VERCEL PAR DEPLOYMENT (BACKEND + FRONTEND DONO)
+--------------------------------------------------------------------
+Vercel par hum isi ek GitHub repo se 2 projects deploy karenge:
+pehle Backend, phir Frontend.
+
+PART A: BACKEND DEPLOY KARNA
+1. https://vercel.com par GitHub se login karein.
+2. "Add New..." -> "Project" par click karein aur apni GitHub repository Import karein.
+3. Project Name rakhein: smart-inventory-backend
+4. "Root Directory" ke samne "Edit" click karein aur "backend" folder select karein.
+5. "Environment Variables" section kholein aur backend/.env ki SAARI keys yahan add karein:
+   - NODE_ENV = production
+   - MONGO_URI = (aapki MongoDB Atlas string)
+   - JWT_SECRET = (aapki secret key)
+   - JWT_EXPIRE = 7d
+   - CLIENT_URL = http://localhost:5173  (abhi yeh rakhein, frontend deploy ke baad update karenge)
+   - SMTP_HOST = smtp.gmail.com
+   - SMTP_PORT = 587
+   - SMTP_USER = (aapka Gmail)
+   - SMTP_PASS = (aapka 16-digit App Password)
+   - SMTP_FROM_NAME = Smart Inventory & Order System
+   - CLOUDINARY_CLOUD_NAME = (aapka cloud name)
+   - CLOUDINARY_API_KEY = (aapki key)
+   - CLOUDINARY_API_SECRET = (aapka secret)
+6. "Deploy" par click karein.
+7. Deploy hone ke baad aapko ek live URL milega, misaal ke taur par:
+   https://smart-inventory-backend.vercel.app
+   Isko browser mein khol kar check karein — JSON message "status: OK" aana chahiye!
+
+PART B: FRONTEND DEPLOY KARNA
+1. Vercel dashboard par dobara "Add New..." -> "Project" par jayein aur WAHI GitHub repo Import karein.
+2. Project Name rakhein: smart-inventory-app
+3. "Root Directory" -> "Edit" -> "frontend" folder select karein.
+4. Framework Preset automatically "Vite" select ho jayega.
+5. "Environment Variables" mein sirf ek variable add karein:
+   - Name : VITE_API_URL
+   - Value: https://smart-inventory-backend.vercel.app/api
+   (Aapka Part A wala live backend URL + /api — aakhir mein extra slash na lagayein)
+6. "Deploy" par click karein!
+7. Deploy hone ke baad aapko Frontend ka Live URL mil jayega, e.g.:
+   https://smart-inventory-app.vercel.app
+
+PART C: BACKEND KA CLIENT_URL UPDATE KARNA (BOHAT ZAROORI!)
+1. Wapis Vercel mein apne BACKEND project (smart-inventory-backend) ki Settings ->
+   Environment Variables mein jayein.
+2. CLIENT_URL ko edit karke apna live Frontend URL paste karein:
+   https://smart-inventory-app.vercel.app
+   (Aakhir mein / mat lagayein!)
+3. Deployments tab mein jayein -> latest deployment ke 3 dots par click karein -> "Redeploy" karein.
+   (Isse email verification aur password reset links aapke live Vercel website par khulenge!)
+
+--------------------------------------------------------------------
+STEP 9: FINAL TESTING & SUBMISSION CHECKLIST (DEADLINE: 21-DEC-2026)
+--------------------------------------------------------------------
+Submit karne se pehle live Vercel URL par yeh sab test kar lein:
+[ ] Naya account Signup karein -> Email inbox mein verification link aaye -> Click karke verify ho.
+[ ] Forgot Password test karein -> Reset email aaye -> Password reset ho.
+[ ] Admin Login (admin@smartinventory.com / Admin@123) -> Dashboard stats, Product CRUD,
+    Category CRUD, User Activate/Deactivate sab kaam kare.
+[ ] User Login (user@smartinventory.com / User@123) -> Product search/filter, Cart mein add,
+    Order place karein -> Order confirmation email aaye.
+[ ] Admin Panel se us order ka status "Shipped" ya "Delivered" karein -> User ko status update email aaye.
+
+Final Submission mein aapne yeh 4 cheezein submit karni hain:
+1. GitHub Repository URL
+2. Live Deployed Frontend URL (Vercel)
+3. Admin Credentials: admin@smartinventory.com / Admin@123
+4. User Credentials:  user@smartinventory.com / User@123
+====================================================================
